@@ -1,0 +1,98 @@
+<div class="processo-detalhes">
+
+    <div class="processo-resumo">
+        <div class="processo-numero">
+            <strong>{{ processo.numeroProcesso }}</strong>
+
+            <button
+                type="button"
+                class="btn-favorito processo-favorito-icone"
+                data-favorito
+                data-processos-id-param="{{ processo.id }}"
+                data-action="click->processos#alternarFavorito"
+                aria-label="Adicionar aos favoritos"
+                aria-pressed="false"
+                title="Favoritar processo"
+            >
+                <i class="bi bi-star"></i>
+            </button>
+        </div>
+
+        <div class="processo-info-lista">
+
+            <div class="processo-info-item">
+                <i class="bi bi-file-earmark"></i>
+                <span class="processo-info-label">Classe</span>
+                <span class="processo-info-valor">
+                    {{ processo.classe.descricao }}
+                </span>
+            </div>
+
+            <div class="processo-info-item">
+                <i class="bi bi-people"></i>
+                <span class="processo-info-label">Partes</span>
+                <span class="processo-info-valor">
+                    {% for relacionamento in partes %}
+                        {% if not loop.first %} × {% endif %}
+                        {{ relacionamento.parte.nome }}
+                    {% else %}
+                        Não informado
+                    {% endfor %}
+                </span>
+            </div>
+
+            <div class="processo-info-item">
+                <i class="bi bi-clock"></i>
+                <span class="processo-info-label">Situação</span>
+                <span class="processo-info-valor">
+                    <span class="processo-status">
+                        <span class="processo-status-ponto"></span>
+                        {{ processo.situacao.descricao }}
+                    </span>
+                </span>
+            </div>
+
+            <div class="processo-info-item">
+                <i class="bi bi-calendar3"></i>
+                <span class="processo-info-label">Distribuição</span>
+                <span class="processo-info-valor">
+                    {{ processo.dataDistribuicao|date('d/m/Y') }}
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="processo-movimentacoes">
+        <h3>Movimentações</h3>
+
+        {% if movimentacoes is empty %}
+            <p class="text-muted mb-0">
+                Nenhuma movimentação cadastrada.
+            </p>
+        {% else %}
+            <div class="processo-timeline">
+                {% for movimentacao in movimentacoes %}
+                    <div class="processo-timeline-item">
+                        <span class="processo-timeline-marcador"></span>
+
+                        <div class="processo-timeline-conteudo">
+                            <strong>
+                                {{ movimentacao.tipoMovimentacao.descricao }}
+                            </strong>
+
+                            <small>
+                                {{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}
+                            </small>
+
+                            <p>
+                                {{ movimentacao.descricao }}
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+
+</div>

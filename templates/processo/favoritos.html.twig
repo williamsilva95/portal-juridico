@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Favoritos | Portal de Consulta Processual{% endblock %}
+
+{% block favoritos_active %}active{% endblock %}
+{% block mobile_favoritos_active %}active{% endblock %}
+
+{% block body %}
+    <div
+        data-controller="processos"
+        data-processos-favoritos-url-value="{{ path('app_favoritos_buscar') }}"
+        data-processos-detail-url-value="{{ path('app_processo_painel', {id: 0}) }}"
+    >
+        <div class="page-header">
+            <div>
+                <h1>Favoritos</h1>
+                <p class="text-muted">Consulte os processos que você marcou como favoritos.</p>
+            </div>
+        </div>
+
+        <div data-processos-target="resultados">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Carregando...</span>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="offcanvas offcanvas-end"
+            tabindex="-1"
+            id="processoDetalhes"
+            aria-labelledby="processoDetalhesLabel"
+            data-processos-target="painel"
+        >
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="processoDetalhesLabel">
+                    Detalhes do processo
+                </h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Fechar"
+                ></button>
+            </div>
+
+            <div class="offcanvas-body" data-processos-target="painelConteudo">
+            </div>
+        </div>
+    </div>
+{% endblock %}

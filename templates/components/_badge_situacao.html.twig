@@ -1,0 +1,16 @@
+﻿{% set contexto = contexto|default('tabela') %}
+
+{% if contexto == 'painel' %}
+    <span class="processo-status">
+        <span class="processo-status-ponto"></span>
+        {{ descricao }}
+    </span>
+{% elseif contexto == 'card' %}
+    <span class="processo-card-situacao">
+        {{ descricao }}
+    </span>
+{% else %}
+    <span class="processo-situacao">
+        {{ descricao }}
+    </span>
+{% endif %}

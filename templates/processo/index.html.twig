@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Consulta de Processos{% endblock %}
+
+{% block body %}
+    <div
+        data-controller="processos"
+        data-processos-search-url-value="{{ path('app_processos_buscar') }}"
+        data-processos-detail-url-value="{{ path('app_processo_painel', { id: 0 }) }}"
+    >
+        <div class="mb-4">
+            <h1 class="h3 mb-1">Consulta de Processos</h1>
+            <p class="text-muted mb-0">
+                Consulte e acompanhe os processos cadastrados.
+            </p>
+        </div>
+
+        <form
+            action="{{ path('app_processos') }}"
+            method="get"
+            data-processos-target="form"
+            data-action="submit->processos#buscar"
+        >
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h5 mb-3">Filtros</h2>
+
+                    <div class="row g-3 align-items-end">
+                        {% include 'components/_campo_filtro.html.twig' with {
+                            id: 'numero',
+                            name: 'numero',
+                            label: 'Número do processo',
+                            valor: app.request.query.get('numero', ''),
+                            placeholder: 'Digite o número do processo'
+                        } %}
+
+                        {% include 'components/_campo_filtro.html.twig' with {
+                            id: 'parte',
+                            name: 'parte',
+                            label: 'Parte',
+                            valor: app.request.query.get('parte', ''),
+                            placeholder: 'Nome ou CPF/CNPJ'
+                        } %}
+
+                        {% include 'components/_campo_filtro.html.twig' with {
+                            id: 'situacao',
+                            name: 'situacao',
+                            label: 'Situação',
+                            tipo: 'select',
+                            valor: app.request.query.get('situacao', ''),
+                            placeholder: 'Todas as situações',
+                            opcoes: situacoes|map(situacao => {
+                                value: situacao.codSit,
+                                label: situacao.descricao
+                            })
+                        } %}
+
+                        <div class="col-12 col-md-auto">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-search me-1"></i>
+                                Buscar
+                            </button>
+                        </div>
+
+                        <div class="col-12 col-md-auto">
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                data-action="click->processos#limpar"
+                            >
+                                Limpar filtros
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-processos-target="resultados" aria-live="polite">
+                {% include 'processo/_resultados.html.twig' %}
+            </div>
+        </form>
+
+        <div
+            class="offcanvas offcanvas-end processo-offcanvas"
+            tabindex="-1"
+            id="processoDetalhes"
+            aria-labelledby="processoDetalhesLabel"
+            data-processos-target="painel"
+        >
+            <div class="offcanvas-header border-bottom">
+                <div>
+                    <h2 class="offcanvas-title h5 mb-0" id="processoDetalhesLabel">
+                        Detalhes do processo
+                    </h2>
+                    <small class="text-muted">
+                        Informações e movimentações processuais
+                    </small>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Fechar"
+                ></button>
+            </div>
+
+            <div class="offcanvas-body" data-processos-target="painelConteudo">
+                <div class="text-center py-5">
+                    <p class="text-muted mb-0">
+                        Selecione um processo para consultar os detalhes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

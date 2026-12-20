@@ -1,0 +1,33 @@
+﻿<div class="{{ coluna|default('col-12 col-md-3') }}">
+    <label for="{{ id }}" class="form-label">
+        {{ label }}
+    </label>
+
+    {% if tipo|default('text') == 'select' %}
+        <select
+            class="form-select"
+            id="{{ id }}"
+            name="{{ name }}"
+        >
+            <option value="">{{ placeholder }}</option>
+
+            {% for opcao in opcoes %}
+                <option
+                    value="{{ opcao.value }}"
+                    {% if valor == opcao.value %}selected{% endif %}
+                >
+                    {{ opcao.label }}
+                </option>
+            {% endfor %}
+        </select>
+    {% else %}
+        <input
+            type="{{ tipo|default('text') }}"
+            class="form-control"
+            id="{{ id }}"
+            name="{{ name }}"
+            value="{{ valor }}"
+            placeholder="{{ placeholder }}"
+        >
+    {% endif %}
+</div>

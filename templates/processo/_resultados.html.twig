@@ -1,0 +1,154 @@
+{% set modoFavoritos = modoFavoritos|default(false) %}
+
+{% if not modoFavoritos %}
+    <div class="row g-3 mb-4">
+        {% include 'components/_card_indicador.html.twig' with {
+            titulo: 'Total de processos',
+            valor: indicadores.total,
+            icone: 'bi-folder2-open',
+            classe: 'indicador-total'
+        } %}
+
+        {% include 'components/_card_indicador.html.twig' with {
+            titulo: 'Em andamento',
+            valor: indicadores.andamento,
+            icone: 'bi-arrow-repeat',
+            classe: 'indicador-andamento'
+        } %}
+
+        {% include 'components/_card_indicador.html.twig' with {
+            titulo: 'Aguardando ato',
+            valor: indicadores.aguardando,
+            icone: 'bi-clock-history',
+            classe: 'indicador-aguardando'
+        } %}
+
+        {% include 'components/_card_indicador.html.twig' with {
+            titulo: 'Baixados',
+            valor: indicadores.baixado,
+            icone: 'bi-check-circle',
+            classe: 'indicador-baixado'
+        } %}
+    </div>
+{% endif %}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="resultados-cabecalho">
+            <div>
+                <h2 class="h5 mb-1">
+                    {{ modoFavoritos ? 'Processos favoritos' : 'Processos' }}
+                </h2>
+
+                <span class="text-muted small">
+                    {{ processos|length }}
+                    {{ processos|length == 1 ? 'registro encontrado' : 'registros encontrados' }}
+                </span>
+            </div>
+
+            {% if not modoFavoritos %}
+                <div class="ordenacao-container">
+                    <label for="ordem" class="form-label mb-1">
+                        Ordenar por
+                    </label>
+
+                    <select
+                        class="form-select"
+                        id="ordem"
+                        name="ordem"
+                        data-action="change->processos#buscar"
+                    >
+                        <option
+                            value="movimentacao"
+                            {% if ordem == 'movimentacao' %}selected{% endif %}
+                        >
+                            Última movimentação
+                        </option>
+
+                        <option
+                            value="recentes"
+                            {% if ordem == 'recentes' %}selected{% endif %}
+                        >
+                            Processos mais recentes
+                        </option>
+
+                        <option
+                            value="antigos"
+                            {% if ordem == 'antigos' %}selected{% endif %}
+                        >
+                            Processos mais antigos
+                        </option>
+
+                        <option
+                            value="numero"
+                            {% if ordem == 'numero' %}selected{% endif %}
+                        >
+                            Número do processo
+                        </option>
+                    </select>
+                </div>
+            {% endif %}
+        </div>
+
+        {% if processos is empty %}
+            <div class="text-center py-5">
+                {% if modoFavoritos %}
+                    <i class="bi bi-star text-muted fs-2"></i>
+
+                    <h3 class="h6 mt-3">Favoritos vazio</h3>
+
+                    <p class="text-muted mb-0">
+                        Você ainda não adicionou processos aos favoritos.
+                    </p>
+                {% else %}
+                    <i class="bi bi-search text-muted fs-2"></i>
+
+                    <h3 class="h6 mt-3">Nenhum processo encontrado</h3>
+
+                    <p class="text-muted mb-0">
+                        Tente alterar os filtros para encontrar outros processos.
+                    </p>
+                {% endif %}
+            </div>
+        {% else %}
+            {# Apresentação para desktop e tablet #}
+            <div class="table-responsive tabela-processos-container">
+                <table class="table table-hover align-middle mb-0 tabela-processos">
+                    <thead>
+                        <tr>
+                            <th>Processo</th>
+                            <th>Partes</th>
+                            <th>Classe</th>
+                            <th>Situação</th>
+                            <th>Última movimentação</th>
+                            <th class="text-end">Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for processo in processos %}
+                            {% include 'components/_item_resultado.html.twig' with {
+                                processo: processo,
+                                partes: partesPorProcesso[processo.id]|default([]),
+                                movimentacao: ultimaMovimentacaoPorProcesso[processo.id]|default(null),
+                                contexto: 'tabela'
+                            } %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {# Apresentação exclusiva para smartphones #}
+            <div class="processos-cards-mobile">
+                {% for processo in processos %}
+                    {% include 'components/_item_resultado.html.twig' with {
+                        processo: processo,
+                        partes: partesPorProcesso[processo.id]|default([]),
+                        movimentacao: ultimaMovimentacaoPorProcesso[processo.id]|default(null),
+                        contexto: 'card'
+                    } %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>

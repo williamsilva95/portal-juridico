@@ -1,0 +1,184 @@
+{% set contexto = contexto|default('tabela') %}
+{% set partes = partes|default([]) %}
+
+{% if contexto == 'card' %}
+    <article class="processo-card">
+        <div class="processo-card-cabecalho">
+            <a
+                href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                class="processo-card-numero"
+                data-action="click->processos#abrirDetalhes"
+                data-processos-id-param="{{ processo.id }}"
+            >
+                {{ processo.numeroProcesso }}
+            </a>
+
+            <button
+                type="button"
+                class="btn-favorito"
+                data-favorito
+                data-processos-id-param="{{ processo.id }}"
+                data-action="click->processos#alternarFavorito"
+                aria-label="Remover dos favoritos"
+                aria-pressed="true"
+            >
+                <i class="bi bi-star-fill"></i>
+            </button>
+        </div>
+
+        <div class="processo-card-informacoes">
+            <div class="processo-card-campo">
+                <span class="processo-card-label">Classe</span>
+                <span class="processo-card-valor">
+                    {{ processo.classe.descricao }}
+                </span>
+            </div>
+
+            <div class="processo-card-campo">
+                <span class="processo-card-label">Assunto</span>
+                <span class="processo-card-valor">
+                    {{ processo.assunto.descricao }}
+                </span>
+            </div>
+
+            <div class="processo-card-campo">
+                <span class="processo-card-label">Partes</span>
+                <div class="processo-card-valor processo-card-partes">
+                    {% for parte in partes %}
+                        {% if not loop.first %}
+                            <span class="parte-separador">×</span>
+                        {% endif %}
+
+                        <span>{{ parte.nome }}</span>
+                    {% else %}
+                        <span class="text-muted">Não informado</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="processo-card-campo">
+                <span class="processo-card-label">Situação</span>
+
+                {% include 'components/_badge_situacao.html.twig' with {
+                    descricao: processo.situacao.descricao,
+                    contexto: 'card'
+                } %}
+            </div>
+
+            <div class="processo-card-campo">
+                <span class="processo-card-label">Última movimentação</span>
+
+                {% if movimentacao %}
+                    <div class="processo-card-movimentacao">
+                        <strong>
+                            {{ movimentacao.tipoMovimentacao.descricao }}
+                        </strong>
+                        <small>
+                            {{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}
+                        </small>
+                    </div>
+                {% else %}
+                    <div class="processo-card-movimentacao">
+                        <strong class="text-muted">Sem movimentação</strong>
+                        <small>—</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <a
+            href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+            class="btn btn-outline-primary processo-card-detalhes"
+            data-action="click->processos#abrirDetalhes"
+            data-processos-id-param="{{ processo.id }}"
+        >
+            <i class="bi bi-eye me-1"></i>
+            Ver detalhes
+        </a>
+    </article>
+{% else %}
+    <tr class="processo-row">
+        <td>
+            <a
+                href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                class="processo-link"
+                data-action="click->processos#abrirDetalhes"
+                data-processos-id-param="{{ processo.id }}"
+            >
+                {{ processo.numeroProcesso }}
+            </a>
+        </td>
+
+        <td>
+            <div class="processo-partes">
+                {% for parte in partes %}
+                    {% if not loop.first %}
+                        <span class="parte-separador">×</span>
+                    {% endif %}
+
+                    <span>{{ parte.nome }}</span>
+                {% else %}
+                    <span class="text-muted">Não informado</span>
+                {% endfor %}
+            </div>
+        </td>
+
+        <td>
+            {{ processo.classe.descricao }}
+        </td>
+
+        <td>
+            {% include 'components/_badge_situacao.html.twig' with {
+                descricao: processo.situacao.descricao,
+                contexto: 'tabela'
+            } %}
+        </td>
+
+        <td>
+            {% if movimentacao %}
+                <div class="processo-ultima-movimentacao">
+                    <strong>
+                        {{ movimentacao.tipoMovimentacao.descricao }}
+                    </strong>
+
+                    <small>
+                        {{ movimentacao.dataMovimentacao|date('d/m/Y H:i') }}
+                    </small>
+                </div>
+            {% else %}
+                <div class="processo-ultima-movimentacao">
+                    <strong class="text-muted">
+                        Sem movimentação
+                    </strong>
+                    <small>—</small>
+                </div>
+            {% endif %}
+        </td>
+
+        <td class="text-end">
+            <div class="processo-acoes">
+                <a
+                    href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                    class="btn btn-sm btn-outline-primary"
+                    data-action="click->processos#abrirDetalhes"
+                    data-processos-id-param="{{ processo.id }}"
+                >
+                    <i class="bi bi-eye me-1"></i>
+                    Detalhes
+                </a>
+
+                <button
+                    type="button"
+                    class="btn-favorito"
+                    data-favorito
+                    data-processos-id-param="{{ processo.id }}"
+                    data-action="click->processos#alternarFavorito"
+                    aria-label="Remover dos favoritos"
+                    aria-pressed="true"
+                >
+                    <i class="bi bi-star-fill"></i>
+                </button>
+            </div>
+        </td>
+    </tr>
+{% endif %}
