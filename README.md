@@ -90,7 +90,7 @@ Esse comando carrega os dados utilizados para testar a aplicação. Ele limpa os
 php -S 127.0.0.1:8000 -t public public/index.php
 ```
 
-Depois, acesse http://127.0.0.1:8000 pelo navegador.
+Depois, acesse [http://127.0.0.1:8000/processos](http://127.0.0.1:8000/processos) pelo navegador.
 
 ## Funcionalidades
 
