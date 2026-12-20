@@ -5,7 +5,7 @@
     <article class="processo-card">
         <div class="processo-card-cabecalho">
             <a
-                href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                href="{{ path('app_processo_painel', { id: processo.id }) }}"
                 class="processo-card-numero"
                 data-action="click->processos#abrirDetalhes"
                 data-processos-id-param="{{ processo.id }}"
@@ -87,7 +87,7 @@
         </div>
 
         <a
-            href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+            href="{{ path('app_processo_painel', { id: processo.id }) }}"
             class="btn btn-outline-primary processo-card-detalhes"
             data-action="click->processos#abrirDetalhes"
             data-processos-id-param="{{ processo.id }}"
@@ -100,7 +100,7 @@
     <tr class="processo-row">
         <td>
             <a
-                href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                href="{{ path('app_processo_painel', { id: processo.id }) }}"
                 class="processo-link"
                 data-action="click->processos#abrirDetalhes"
                 data-processos-id-param="{{ processo.id }}"
@@ -158,7 +158,7 @@
         <td class="text-end">
             <div class="processo-acoes">
                 <a
-                    href="{{ path('app_processo_detalhes', { id: processo.id }) }}"
+                    href="{{ path('app_processo_painel', { id: processo.id }) }}"
                     class="btn btn-sm btn-outline-primary"
                     data-action="click->processos#abrirDetalhes"
                     data-processos-id-param="{{ processo.id }}"

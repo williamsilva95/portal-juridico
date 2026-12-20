@@ -66,42 +66,6 @@ class ProcessoController extends AbstractController
     }
 
     #[Route(
-        '/processos/{id}',
-        name: 'app_processo_detalhes',
-        requirements: ['id' => '\d+'],
-        methods: ['GET']
-    )]
-    public function detalhes(
-        int $id,
-        ProcessoRepository $processoRepository,
-        ProcessoParteRepository $processoParteRepository,
-        MovimentacaoRepository $movimentacaoRepository
-    ): Response {
-        $processo = $processoRepository->find($id);
-
-        if (!$processo) {
-            throw $this->createNotFoundException(
-                'Processo não encontrado.'
-            );
-        }
-
-        $partes = $processoParteRepository->findBy(
-            ['processo' => $processo]
-        );
-
-        $movimentacoes = $movimentacaoRepository->findBy(
-            ['processo' => $processo],
-            ['dataMovimentacao' => 'DESC']
-        );
-
-        return $this->render('processo/detalhes.html.twig', [
-            'processo' => $processo,
-            'partes' => $partes,
-            'movimentacoes' => $movimentacoes,
-        ]);
-    }
-
-    #[Route(
         '/processos/{id}/painel',
         name: 'app_processo_painel',
         requirements: ['id' => '\d+'],
